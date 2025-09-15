@@ -86,10 +86,17 @@ const markup = images
 gallery.insertAdjacentHTML("beforeend", markup);
 
 gallery.addEventListener("click", (event) => {
-  const openImage = event.target.classList.contains("gallery-image");
-  if (!openImage) return;
-
   event.preventDefault();
+  if (!event.target.classList.contains("gallery-image")) {
+    return;
+  }
 
   const largeImage = event.target.dataset.source;
+  console.log(largeImage);
+
+  const instance = basicLightbox.create(`
+    <img src="${largeImage}" width="1112" height="640">
+`);
+
+  instance.show();
 });
